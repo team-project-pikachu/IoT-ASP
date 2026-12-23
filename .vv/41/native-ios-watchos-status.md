@@ -1,24 +1,28 @@
-# #41 Native iOS + watchOS status (2026-11-27)
+# Evidence: #41 Native iOS + watchOS status closeout
 
-## Summary
-Unsigned buildable scaffold exists under `native/IoTASP/`. Full Xcode signing, on-device validation, SensorKit entitlement, and Watch connectivity remain owner-gated (no full Xcode on CI; no invented HW results).
+Date: 2026-12-23
 
-## Acceptance mapping
-- Scaffold present: yes (prior PR #40 referenced in issue).
-- `swift test` / plutil gates: as documented in spec.
-- Device signing / SensorKit / live A2DP validation: residual, owner hardware required.
+## Status
+
+Scaffolding and alarm/impulse state machine landed via prior PRs (#40, #57, #71).
+
+Remaining residuals (owner-gated):
+- Full Xcode.app `xcodebuild` (Studio CLT-only)
+- SensorKit entitlement approval (not invented)
+- On-device CoreMotion sample wiring verification
+- Watch companion on-wrist impulse/alarmState live test
 
 ## Invariants preserved
-- C1 native iOS A2DP only.
-- vol_hard_max=100.
-- Hold/Manual freeze.
-- No schemaVersion bump.
-- No keys in public/.
-- No secrets or live URLs invented.
+
+- C1 native iOS A2DP only
+- vol_hard_max=100
+- Hold/Manual freeze
+- No schemaVersion bump
+- No keys in public/
+- No site PII
 
 ## Out of scope
-- Full Xcode.app builds.
-- SensorKit entitlement paperwork.
-- Live device test results.
 
-Evidence only; no product code change.
+Live HW results, entitlement grants, App Store submission.
+
+This docs slice records the current main/prior-PR state so Project 5 can track residual.
